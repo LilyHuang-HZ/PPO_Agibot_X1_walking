@@ -61,7 +61,7 @@ PPO的整体架构可以分为以下几个关键部分：
 
 1. Actor-Critic 网络 (ActorCriticDH)：
 
-- Actor (行动者 / 策略网络)：负责学习一个策略 π(a∣s)，给定当前状态 s*s，输出采取某个动作 a 的概率或确定性动作。在agibot_x1_train代码中，这对应于 ActorCriticDH 类中的 actor 部分。它接收处理后的观测（302维特征），然后输出 12 维的目标关节位置。
+- Actor (行动者 / 策略网络)：负责学习一个策略 π(a∣s)，给定当前状态 s，输出采取某个动作 a 的概率或确定性动作。在agibot_x1_train代码中，这对应于 ActorCriticDH 类中的 actor 部分。它接收处理后的观测（302维特征），然后输出 12 维的目标关节位置。
 
 - Critic (评论家 / 价值网络)：负责学习一个价值函数 V(s)，评估给定状态 s的“好坏”程度（即从该状态开始能获得多少预期回报）。在agibot_x1_train代码中，这对应于 ActorCriticDH 类中的 critic 部分。它接收特权观测（privileged observations），然后输出当前状态的价值。
 
@@ -79,7 +79,7 @@ PPO的整体架构可以分为以下几个关键部分：
 
 在agibot_x1_train源代码中的整体框架如下：
 
-![结构图](第三篇 强化学习PPO.assets/结构图.svg)
+![结构图](README.assets/结构图.svg)
 
 ### 2 Agibot_x1_train PPO算法流程
 
@@ -674,9 +674,9 @@ actor_obs = torch.cat((short_history, es_vel, compressed_long_history),dim=-1)
 
 在RTX 3090训练机上进行20000 Iterations训练，结果如下：
 
-![image-20250804172323824](第三篇 强化学习PPO.assets/image-20250804172323824.png)
+![image-20250804172323824](README.assets/image-20250804172323824-4363858.png)
 
-![agibot-x1-1-ezgif.com-video-to-gif-converter](第三篇 强化学习PPO.assets/agibot-x1-1-ezgif.com-video-to-gif-converter.gif)
+![agibot-x1-1-ezgif.com-video-to-gif-converter](README.assets/agibot-x1-1-ezgif.com-video-to-gif-converter.gif)
 
 ### 3 Agibot_x1_Infer数据流
 
@@ -688,13 +688,12 @@ Agibot_x1并没有上层的感知规划等，是基于手柄进行操作，其�
 
 基于智元自研中间价AimRT，其整体运行流程（下图来自智元官网）：
 
-![data_pipe](第三篇 强化学习PPO.assets/data_pipe.png)
+![data_pipe](README.assets/data_pipe.png)
 
 - **aimrt_main启动后流程**
-
-  - **读取配置文件**，确定要加载哪些模块、每个模块的参数、线程分配、通信通道等。
-
-  - **动态加载插件/模块**，如libpkg1.so，里面注册了`JoyStickModule、ControlModule、DcuDriverModule`等。
+- **读取配置文件**，确定要加载哪些模块、每个模块的参数、线程分配、通信通道等。
+  
+- **动态加载插件/模块**，如libpkg1.so，里面注册了`JoyStickModule、ControlModule、DcuDriverModule`等。
 
 
 - **模块实例化与线程分配**
